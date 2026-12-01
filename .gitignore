@@ -1,0 +1,5 @@
+# kunci rahasia uji tidak boleh di-commit
+python/kunci_rahasia_uji.json
+__pycache__/
+*.pyc
+.venv/

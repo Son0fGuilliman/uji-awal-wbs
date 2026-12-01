@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uji awal enkripsi di perangkat pelapor</title>
+<style>
+:root {
+  --kertas: #f2f5f7; --permukaan: #ffffff; --tinta: #1c2833; --redup: #586676;
+  --garis: #cbd4dc; --ukur: #1f5fad; --batang: #9bb8de; --lolos: #2e7d4f; --gagal: #b23a2e; --teks-tombol: #ffffff;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --kertas: #12171c; --permukaan: #1a2129; --tinta: #e3e9ee; --redup: #98a6b4;
+    --garis: #2c3742; --ukur: #8db8f2; --batang: #3e5f86; --lolos: #74c995; --gagal: #f08a7e; --teks-tombol: #12171c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --kertas: #12171c; --permukaan: #1a2129; --tinta: #e3e9ee; --redup: #98a6b4;
+  --garis: #2c3742; --ukur: #8db8f2; --batang: #3e5f86; --lolos: #74c995; --gagal: #f08a7e; --teks-tombol: #12171c;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0; background: var(--kertas); color: var(--tinta);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font-size: 1rem; line-height: 1.55;
+}
+main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+h1 { font-size: 1.6rem; line-height: 1.25; font-weight: 650; margin: 0 0 .5rem; letter-spacing: -.01em; }
+h2 { font-size: 1.05rem; font-weight: 650; margin: 2.25rem 0 .75rem; }
+p { margin: .5rem 0; }
+.redup { color: var(--redup); font-size: .93rem; }
+.peringatan { color: var(--gagal); }
+
+/* pengaturan */
+.pengaturan { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin: 1.25rem 0; }
+label { display: block; font-size: .9rem; color: var(--redup); margin-bottom: .3rem; }
+input, select {
+  width: 100%; font: inherit; color: var(--tinta); background: var(--permukaan);
+  border: 1px solid var(--garis); border-radius: 6px; padding: .55rem .65rem;
+}
+button {
+  font: inherit; font-weight: 600; color: var(--teks-tombol); background: var(--ukur);
+  border: 0; border-radius: 6px; padding: .65rem 1.2rem; cursor: pointer;
+}
+button.kedua { color: var(--ukur); background: transparent; border: 1px solid var(--ukur); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--ukur); outline-offset: 2px; }
+#status { min-height: 1.5em; margin-top: .6rem; font-variant-numeric: tabular-nums; }
+
+/* hasil per alternatif */
+.alternatif { border-top: 1px solid var(--garis); padding: 1rem 0 1.1rem; }
+.alternatif:last-of-type { border-bottom: 1px solid var(--garis); }
+.judul-alt { font-weight: 650; }
+.kode { color: var(--ukur); margin-right: .35rem; font-variant-numeric: tabular-nums; }
+.cara { color: var(--redup); font-size: .9rem; margin: .1rem 0 .7rem; }
+.angka { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 0 0 .6rem; }
+.angka div { min-width: 0; }
+.angka dt { font-size: .82rem; color: var(--redup); }
+.angka dd { margin: 0; font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.batang {
+  display: flex; align-items: flex-end; gap: 2px; height: 3rem;
+  padding: .25rem 0; border-bottom: 1px solid var(--garis);
+}
+.batang span { flex: 1; background: var(--batang); border-radius: 1px 1px 0 0; min-width: 2px; }
+.batang span.lambat { background: var(--ukur); }
+.penilaian { font-size: .9rem; margin-top: .45rem; }
+.penilaian.lolos { color: var(--lolos); }
+.penilaian.gagal { color: var(--gagal); }
+.penilaian.dilewati { color: var(--redup); }
+
+textarea {
+  width: 100%; max-width: 100%; min-height: 10rem; font: .8rem/1.45 ui-monospace, Consolas, monospace;
+  color: var(--tinta); background: var(--permukaan); border: 1px solid var(--garis); border-radius: 6px; padding: .6rem;
+}
+.tombol-baris { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .6rem; }
+@media (max-width: 30rem) { .angka dd { font-size: 1rem; } h1 { font-size: 1.35rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Uji awal enkripsi di perangkat pelapor</h1>
+  <p>Halaman ini mengukur berapa lama perangkat pelapor mengenkripsi satu laporan dengan tiga alternatif yang dibandingkan, sebagai pengujian awal spesifikasi S10. Semua perhitungan berjalan di perangkat ini, dan tidak ada data yang dikirim ke mana pun.</p>
+  <p class="redup" id="info-kunci">Memuat kunci uji…</p>
+  <p class="redup" id="info-webcrypto"></p>
+
+  <div class="pengaturan">
+    <div>
+      <label for="nama-perangkat">Nama perangkat dan peramban</label>
+      <input id="nama-perangkat" type="text" autocomplete="off" placeholder="Contoh: Lenovo IdeaPad 5, Chrome 131">
+    </div>
+    <div>
+      <label for="jenis">Jenis perangkat</label>
+      <select id="jenis">
+        <option value="laptop">Laptop (batas S10: 3 detik)</option>
+        <option value="ponsel">Ponsel (batas S10: 5 detik)</option>
+      </select>
+    </div>
+    <div>
+      <label for="unit">Jumlah unit terkait</label>
+      <select id="unit">
+        <option value="10">10 unit</option>
+        <option value="20" selected>20 unit</option>
+        <option value="40">40 unit</option>
+      </select>
+    </div>
+  </div>
+  <p class="redup" id="info-beban"></p>
+
+  <button id="mulai">Mulai uji</button>
+  <p id="status" class="redup" aria-live="polite"></p>
+
+  <h2>Hasil per alternatif</h2>
+  <p class="redup">Setiap batang adalah satu ulangan. Batang berwarna tegas berada pada atau di atas persentil ke-95.</p>
+
+  <section class="alternatif" id="hasil-a1">
+    <div class="judul-alt"><span class="kode">A1</span> Enkripsi biasa, rekap di perangkat pimpinan</div>
+    <p class="cara">ECDH P-256, HKDF-SHA-256, AES-GCM 256 bit (Web Crypto bawaan peramban)</p>
+    <dl class="angka"><div><dt>Median</dt><dd class="angka-median">–</dd></div><div><dt>Persentil ke-95</dt><dd class="angka-p95">–</dd></div><div><dt>Ukuran per laporan</dt><dd class="angka-ukuran">–</dd></div></dl>
+    <div class="batang" role="img" aria-label="Belum ada data"></div>
+    <p class="penilaian"></p>
+  </section>
+
+  <section class="alternatif" id="hasil-a2">
+    <div class="judul-alt"><span class="kode">A2</span> Enkripsi homomorfik aditif (Paillier), dikemas</div>
+    <p class="cara">Kunci 3072 bit; semua penghitung dikemas dalam slot 16 bit</p>
+    <dl class="angka"><div><dt>Median</dt><dd class="angka-median">–</dd></div><div><dt>Persentil ke-95</dt><dd class="angka-p95">–</dd></div><div><dt>Ukuran per laporan</dt><dd class="angka-ukuran">–</dd></div></dl>
+    <div class="batang" role="img" aria-label="Belum ada data"></div>
+    <p class="penilaian"></p>
+  </section>
+
+  <section class="alternatif" id="hasil-a2k">
+    <div class="judul-alt"><span class="kode">A2</span> Tanpa pengemasan (perkiraan)</div>
+    <p class="cara">Waktu satu enkripsi dikali jumlah penghitung, diukur 10 kali</p>
+    <dl class="angka"><div><dt>Median</dt><dd class="angka-median">–</dd></div><div><dt>Persentil ke-95</dt><dd class="angka-p95">–</dd></div><div><dt>Ukuran per laporan</dt><dd class="angka-ukuran">–</dd></div></dl>
+    <div class="batang" role="img" aria-label="Belum ada data"></div>
+    <p class="penilaian"></p>
+  </section>
+
+  <section class="alternatif" id="hasil-a4">
+    <div class="judul-alt"><span class="kode">A4</span> Berbagi rahasia pada dua server</div>
+    <p class="cara">Setiap penghitung dipecah menjadi dua bagian acak (mod 2³²)</p>
+    <dl class="angka"><div><dt>Median</dt><dd class="angka-median">–</dd></div><div><dt>Persentil ke-95</dt><dd class="angka-p95">–</dd></div><div><dt>Ukuran per laporan</dt><dd class="angka-ukuran">–</dd></div></dl>
+    <div class="batang" role="img" aria-label="Belum ada data"></div>
+    <p class="penilaian"></p>
+  </section>
+
+  <p class="redup">A3 (BFV) tidak diuji di sini karena pustakanya di peramban berukuran sangat besar. Angkanya diambil dari skrip Python.</p>
+
+  <h2>Simpan hasil</h2>
+  <textarea id="json" readonly placeholder="Hasil muncul di sini setelah uji selesai."></textarea>
+  <div class="tombol-baris">
+    <button id="unduh" disabled>Unduh hasil</button>
+    <button id="salin" class="kedua" disabled>Salin hasil</button>
+    <span id="info-salin" class="redup"></span>
+  </div>
+</main>
+<script type="module" src="uji.js"></script>
+</body>
+</html>
