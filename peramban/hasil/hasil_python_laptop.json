@@ -1,0 +1,117 @@
+{
+  "mesin": {
+    "sistem": "Windows-11-10.0.26300-SP0",
+    "prosesor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "python": "3.12.0"
+  },
+  "beban": {
+    "penghitung_per_laporan": 128,
+    "jumlah_laporan": [
+      75,
+      750,
+      7500
+    ]
+  },
+  "A1": {
+    "enkripsi": {
+      "median_ms": 0.119,
+      "p95_ms": 0.13
+    },
+    "ukuran_byte": 67,
+    "rekap": {
+      "75": {
+        "detik": 0.0069,
+        "cocok": true
+      },
+      "750": {
+        "detik": 0.0964,
+        "cocok": true
+      },
+      "7500": {
+        "detik": 0.7017,
+        "cocok": true
+      }
+    },
+    "catatan": "rekap dihitung di perangkat pimpinan setelah membuka semua laporan"
+  },
+  "A2": {
+    "bit_kunci": 3072,
+    "waktu_buat_kunci_detik": 0.18,
+    "enkripsi": {
+      "median_ms": 32.164,
+      "p95_ms": 46.708
+    },
+    "ukuran_byte": 768,
+    "rekap": {
+      "75": {
+        "detik": 0.0151,
+        "detik_penjumlahan_server": 0.0064,
+        "detik_dekripsi_pimpinan": 0.0087,
+        "cocok": true
+      },
+      "750": {
+        "detik": 0.0729,
+        "detik_penjumlahan_server": 0.0642,
+        "detik_dekripsi_pimpinan": 0.0088,
+        "cocok": true
+      },
+      "7500": {
+        "detik": 0.675,
+        "detik_penjumlahan_server": 0.6595,
+        "detik_dekripsi_pimpinan": 0.0154,
+        "cocok": true
+      }
+    },
+    "enkripsi_tanpa_kemas_ms": 4037.0
+  },
+  "A3": {
+    "parameter": "BFV, N = 8192, t = 1032193",
+    "enkripsi": {
+      "median_ms": 3.321,
+      "p95_ms": 5.785
+    },
+    "ukuran_byte": 432505,
+    "rekap": {
+      "75": {
+        "detik": 0.3213,
+        "detik_penjumlahan_server": 0.3196,
+        "detik_dekripsi_pimpinan": 0.0017,
+        "cocok": true
+      },
+      "750": {
+        "detik": 0.4853,
+        "detik_penjumlahan_server": 0.4835,
+        "detik_dekripsi_pimpinan": 0.0019,
+        "cocok": true
+      },
+      "7500": {
+        "detik": 1.969,
+        "detik_penjumlahan_server": 1.9662,
+        "detik_dekripsi_pimpinan": 0.0027,
+        "cocok": true
+      }
+    }
+  },
+  "A4": {
+    "enkripsi": {
+      "median_ms": 0.008,
+      "p95_ms": 0.012
+    },
+    "ukuran_byte": 1024,
+    "rekap": {
+      "75": {
+        "detik": 0.0001,
+        "cocok": true
+      },
+      "750": {
+        "detik": 0.001,
+        "cocok": true
+      },
+      "7500": {
+        "detik": 0.0074,
+        "cocok": true
+      }
+    },
+    "catatan": "dua bagian untuk dua server; aman selama kedua server tidak bekerja sama"
+  }
+}
