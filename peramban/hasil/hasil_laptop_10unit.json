@@ -1,0 +1,167 @@
+{
+  "alat": "uji-awal-wbs/peramban",
+  "perangkat": {
+    "nama": "MSI Thin 15 B13UCX, 158.0.8127.37 (Official Build) (64-bit) (cohort: Stable)",
+    "jenis": "laptop",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "inti_prosesor": 12,
+    "memori_gb": 16,
+    "layar": "1920x1080"
+  },
+  "waktu_uji": "2026-12-01T04:02:31.649Z",
+  "beban": {
+    "unit_terkait": 10,
+    "penghitung_per_laporan": 78,
+    "ulangan": 30,
+    "kapasitas_slot_per_bilangan": 191,
+    "bilangan_paillier_per_laporan": 1
+  },
+  "A1": {
+    "metode": "ECDH P-256 + HKDF-SHA-256 + AES-GCM 256 (Web Crypto)",
+    "median_ms": 0.3,
+    "p95_ms": 0.5,
+    "ukuran_byte": 108,
+    "ulangan_ms": [
+      0.4,
+      0.3,
+      0.3,
+      0.2,
+      0.2,
+      0.3,
+      0.3,
+      0.2,
+      0.2,
+      0.3,
+      0.3,
+      0.3,
+      0.2,
+      0.4,
+      0.3,
+      0.2,
+      0.2,
+      0.4,
+      0.5,
+      0.3,
+      0.3,
+      0.5,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.4,
+      0.3,
+      0.3
+    ]
+  },
+  "kunci": {
+    "bit": 3072,
+    "dibuat": "2026-12-01"
+  },
+  "A2": {
+    "metode": "Paillier 3072 bit, penghitung dikemas",
+    "median_ms": 74.1,
+    "p95_ms": 78,
+    "ukuran_byte": 768,
+    "ulangan_ms": [
+      76.4,
+      77.1,
+      77.6,
+      74.8,
+      73.7,
+      73.7,
+      79.8,
+      73.5,
+      73.5,
+      74.1,
+      74.1,
+      77.9,
+      73.9,
+      74.1,
+      75.7,
+      74.1,
+      73.6,
+      74.3,
+      74.1,
+      74,
+      78,
+      74.4,
+      74.9,
+      73.8,
+      73.5,
+      73.6,
+      76.2,
+      77.1,
+      73.9,
+      74.1
+    ]
+  },
+  "A2_tanpa_kemas": {
+    "metode": "perkiraan: waktu satu enkripsi dikali jumlah penghitung",
+    "median_ms": 5725.2,
+    "p95_ms": 5881.2,
+    "ukuran_byte": 59904,
+    "ulangan_satu_enkripsi_ms": [
+      75.4,
+      74.6,
+      73.2,
+      73.5,
+      73.1,
+      73.9,
+      73.1,
+      73.4,
+      73.4,
+      73.1
+    ]
+  },
+  "contoh_verifikasi": {
+    "n_hex": "beb859b102839843307736ebe0b69e3b4d12af0a1f8fcc2d491d252a6ebbe77ab49b547befda65b3976e268470cf45034f0c797e5c006e6f289e8ac9551d3b0eca42603ec5928728edc151d9bff3015e42afb2b56c4ea0caa068c68c89e27b6bba57d0459af3a7f05e7df2e0275212fdde709b948274b9ea4e1a42d1721dca7bc2807f23f398e3c49b2bc6b15b5921b4daf7e9dcd69d561fb19fca9b7f3bd8e05027a68136ef55081ba1c03085c199ee2b29bf3252c86404873db174e4edac6167dc6dd55f566140b0d45aa3cfbfbdc1ad13e9b20909bafe1de3a667f3a68aba40a7cd2f6d6de015f35a03562fe8b32d9234dbb41a81cd700f9ea575f98caf71a062a0acde75d8f032b7ef81aedac1cffb87898841713752a00eb78fa01ec370a1a36f8fe73b38159b9d586cd7aa7f24b274857d1c6f9af3b1509ef068dc3e496d4d0ee8991f5283588ca3c0efe615fc66533ccfa4de082e7e57d2f423ad8668f50cf30ac741314dcb8594710071fd9824e4b9fd946319c422b5ce6701cb7ea7",
+    "m_hex": [
+      "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "c_hex": [
+      "25524dce8c55b15e5a729329a2be41300c51f70dd69d94b2b1151f9faa66b48ef8e260919eda903f95cb1d4a30fc050203b9d31c1f59b78f127973286eb250b207158da0ffa23be8578d54f20c4bd1ee47ade1c139ed081be05b00b371a94e6d41ec7eb7aa432f2f430ba7239d4ec35f92cc7f9f228928afe804fa84965dbc582094bf467bf0d2a99600a7c1a62eaed274fea4886af098cc5dff45d69722fa363c313cc00736828b8981b5a7e995ba464328198a070f6c9c50889f08f0da99b2d48a4cd02b5fe8519717219386dbb32f2947fbad74045eed1cd9f2b5b26871b347ede31f8aaefea62af8ba7751519ae0554ab6ea59a9d3c5405f9847383ee9a8d7da62c83a8aa660ad40b5179d38a15e2603a1e8534c10d8556921c7710f7981b1f71ff9e53206336c8e3f1cdeccdd3e90341fa5f2c9aefe9e03968e078caeefb2fd4d69923e385839b327461c66e7233ef46725a238c531d36cec63fcbc8eb6235c7364d46d79011960758d918fdaaf7ea1daf4ee0a44e502f2d664e82b2a54be81d8e2834956e96943a727a902cc425671b88c9eac291aee81bfb3e2264fcb0acad8b10551730e8bbf41cf161868e6148fc6bc1ebe15fab908136bc7d539b0f24d047e69bebc8af5c68c0a916f25410bdeb27088510cf7176efeadb9bcd9cc551e7fac66721c4d10cbdd7e90082e24abf4a3f0f69238e099b7a78c1ff16bf9cb9b9ee33c34ad23c1d99990fc2544d2117f5d0a26d9aa186fd8a4d6b0f31c74f3fc4572e5ebf22d86413e0d32bee924213cc05e6f03f0099dc84070c476453a6043ba2c8322cd398ff73537e72a1b2d64162449d8a9f60f6919716c4f24bd7ff4c34de5caea0d2049f946de69ad423e63dac051021614b2d85b9bb8562ff72f47e11de4fde2cfe5b1c6cabfc67d6bd0eca03564f5069d4aff8bb34a195a91f657d2f6bc58a5f2038923c5b7d9fe0266e2f96ad56e7500d5357e39919d5ac406c3541e4476a9ca78c91dc578a478a8574b80638452dde33e3482647fad6c9bfebc7331a521f2e429259ad5528db4fda78ca859e55fa603c8ad324775af54430d"
+    ]
+  },
+  "A4": {
+    "metode": "berbagi rahasia aditif mod 2^32, dua bagian",
+    "median_ms": 0,
+    "p95_ms": 0.1,
+    "ukuran_byte": 624,
+    "ulangan_ms": [
+      0.1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.1,
+      0.1,
+      0,
+      0.1,
+      0,
+      0.1,
+      0,
+      0,
+      0.1,
+      0.1,
+      0,
+      0,
+      0.1,
+      0,
+      0
+    ]
+  },
+  "A3": {
+    "catatan": "tidak diuji di peramban; lihat hasil skrip Python"
+  }
+}
